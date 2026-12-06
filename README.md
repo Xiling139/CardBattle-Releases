@@ -5,7 +5,7 @@ CardBattle is a desktop card battler with offline CPU, local two-player, and onl
 ## Downloads
 
 - **Stable.** [CardBattle 0.20.0](https://github.com/Xiling139/CardBattle-Releases/releases/latest) is the current stable build for regular play.
-- **Unstable development previews.** [CardBattle 0.21.0](https://github.com/Xiling139/CardBattle-Releases/releases/tag/v0.21.0) and [CardBattle 0.22.0](https://github.com/Xiling139/CardBattle-Releases/releases/tag/v0.22.0) are prereleases on the way to 0.30.0. Both include a downloadable JAR and its SHA-256 checksum.
+- **Unstable development previews.** [CardBattle 0.22.1](https://github.com/Xiling139/CardBattle-Releases/releases/tag/v0.22.1) is the latest development preview for 0.30.0. Earlier previews are [0.22.0](https://github.com/Xiling139/CardBattle-Releases/releases/tag/v0.22.0) and [0.21.0](https://github.com/Xiling139/CardBattle-Releases/releases/tag/v0.21.0). Each includes a downloadable JAR and its SHA-256 checksum.
 
 ## Release cadence
 
