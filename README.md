@@ -4,6 +4,14 @@ CardBattle is a desktop card battler with offline CPU, local two-player, and onl
 
 Download the `.jar` from the [latest stable release](https://github.com/Xiling139/CardBattle-Releases/releases/latest). Releases marked `pre` or `rc` are available for testing.
 
+## Release cadence
+
+In the 0.x series, a minor version ending in 0 marks a medium-sized update. Examples include 0.10.0, 0.20.0, and 0.30.0.
+
+A minor version ending in 1 through 9 is a development milestone for the next medium-sized update. For example, 0.21.x through 0.29.x are development versions leading up to 0.30.0. Some development version numbers may be skipped.
+
+## Running the game
+
 Use Java 25. Open a terminal in the download folder and run the following command with the filename you downloaded.
 
 ```powershell
