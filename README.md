@@ -15,14 +15,14 @@ A minor version ending in 1 through 9 is a development milestone for the next me
 
 ## Running the game
 
-### Windows x64 installer
+### Windows x64 portable ZIP
 
-Download the `Windows-x64.exe` asset and run it. The installer includes Eclipse Temurin Java 25. Stable and Preview are installed as separate apps.
+Download the ZIP, extract everything, then double-click `CardBattle.exe` in the extracted folder. The ZIP includes Eclipse Temurin Java 25.
 
-- [Stable 0.20.0 installer](https://github.com/Xiling139/CardBattle-Releases/releases/download/v0.20.0/CardBattle-0.20.0-Windows-x64.exe)
-- [Development 0.24.1 installer](https://github.com/Xiling139/CardBattle-Releases/releases/download/v0.24.1/CardBattle-0.24.1-Windows-x64.exe)
+- [Stable 0.20.0 Windows ZIP](https://github.com/Xiling139/CardBattle-Releases/releases/download/v0.20.0/CardBattle-0.20.0-Windows-x64.zip)
+- [Development 0.24.1 Windows ZIP](https://github.com/Xiling139/CardBattle-Releases/releases/download/v0.24.1/CardBattle-0.24.1-Windows-x64.zip)
 
-New releases from 0.24.1 include a Windows x64 installer and its SHA-256 checksum.
+New releases from 0.24.1 include a Windows x64 portable ZIP and its SHA-256 checksum.
 
 ### JAR and server commands
 
