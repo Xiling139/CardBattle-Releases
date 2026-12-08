@@ -5,7 +5,7 @@ CardBattle is a desktop card battler with offline CPU, local two-player, and onl
 ## Downloads
 
 - **Stable.** [CardBattle 0.20.0](https://github.com/Xiling139/CardBattle-Releases/releases/latest) is the current stable build for regular play.
-- **Unstable development previews.** [CardBattle 0.24.0](https://github.com/Xiling139/CardBattle-Releases/releases/tag/v0.24.0) is the latest development preview for 0.30.0. Earlier previews include [0.23.0](https://github.com/Xiling139/CardBattle-Releases/releases/tag/v0.23.0), [0.22.3](https://github.com/Xiling139/CardBattle-Releases/releases/tag/v0.22.3), [0.22.1](https://github.com/Xiling139/CardBattle-Releases/releases/tag/v0.22.1), [0.22.0](https://github.com/Xiling139/CardBattle-Releases/releases/tag/v0.22.0) and [0.21.0](https://github.com/Xiling139/CardBattle-Releases/releases/tag/v0.21.0). Each includes a downloadable JAR and its SHA-256 checksum.
+- **Unstable development previews.** [CardBattle 0.24.1](https://github.com/Xiling139/CardBattle-Releases/releases/tag/v0.24.1) is the latest development preview for 0.30.0. Earlier previews include [0.24.0](https://github.com/Xiling139/CardBattle-Releases/releases/tag/v0.24.0), [0.23.0](https://github.com/Xiling139/CardBattle-Releases/releases/tag/v0.23.0), [0.22.3](https://github.com/Xiling139/CardBattle-Releases/releases/tag/v0.22.3), [0.22.1](https://github.com/Xiling139/CardBattle-Releases/releases/tag/v0.22.1), [0.22.0](https://github.com/Xiling139/CardBattle-Releases/releases/tag/v0.22.0) and [0.21.0](https://github.com/Xiling139/CardBattle-Releases/releases/tag/v0.21.0). Each includes a downloadable JAR and its SHA-256 checksum.
 
 ## Release cadence
 
@@ -30,11 +30,11 @@ The official endpoint, `https://cards.xilingmc.org`, serves the latest stable re
 | Channel | Server version | Network protocol |
 | --- | --- | --- |
 | Stable | 0.20.0 | 13 |
-| Development | 0.24.0 after the host upgrade | 16 |
+| Development | 0.24.x after the host upgrade | 16 |
 
 When a new release replaces either channel, the previous release remains available for download. To play an older release online, host a server with its JAR and have both players use that same release.
 
-For offline playtesting in 0.24.0, run `java -jar CardBattle-0.24.0.jar local --dev` or `java -jar CardBattle-0.24.0.jar cpu --dev`. Developer mode starts with 150 gold, six deployment slots and early access to high-cost cards.
+For offline playtesting in 0.24.1, run `java -jar CardBattle-0.24.1.jar local --dev` or `java -jar CardBattle-0.24.1.jar cpu --dev`. Developer mode starts with 150 gold, six deployment slots and early access to high-cost cards.
 
 ## Host a multiplayer server
 
