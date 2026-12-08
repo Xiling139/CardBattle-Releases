@@ -15,7 +15,18 @@ A minor version ending in 1 through 9 is a development milestone for the next me
 
 ## Running the game
 
-Use Java 25. Open a terminal in the download folder and run the following command with the filename you downloaded.
+### Windows x64 installer
+
+Download the `Windows-x64.exe` asset and run it. The installer includes Eclipse Temurin Java 25. Stable and Preview are installed as separate apps.
+
+- [Stable 0.20.0 installer](https://github.com/Xiling139/CardBattle-Releases/releases/download/v0.20.0/CardBattle-0.20.0-Windows-x64.exe)
+- [Development 0.24.1 installer](https://github.com/Xiling139/CardBattle-Releases/releases/download/v0.24.1/CardBattle-0.24.1-Windows-x64.exe)
+
+New releases from 0.24.1 include a Windows x64 installer and its SHA-256 checksum.
+
+### JAR and server commands
+
+For the JAR download, use Java 25. Open a terminal in the download folder and run the following command with the filename you downloaded.
 
 ```powershell
 java -jar .\CardBattle-0.20.0.jar

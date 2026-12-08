@@ -1,0 +1,131 @@
+name: Windows installers
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published version tag, such as v0.24.1
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: windows-installer-${{ github.event.release.tag_name || inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Identify and verify the release JAR
+        id: release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $event = Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
+          $tag = if ($event.release) { $event.release.tag_name } else { $event.inputs.tag }
+          if ($tag -notmatch '^v(\d+\.\d+\.\d+)(?:-[A-Za-z0-9.-]+)?$') { throw 'Expected a CardBattle version tag.' }
+          if ($tag -ne 'v0.20.0' -and [version]$Matches[1] -lt [version]'0.24.1') { return }
+          $version = $tag.Substring(1)
+          $exe = "CardBattle-$version-Windows-x64.exe"
+          $jar = "CardBattle-$version.jar"
+          $release = gh api "repos/$env:GITHUB_REPOSITORY/releases/tags/$tag"
+          if ($LASTEXITCODE -ne 0) { throw 'Could not read the requested release.' }
+          $release = $release | ConvertFrom-Json
+          if ($release.draft) { throw 'The release must be published.' }
+          $installer = $release.assets | Where-Object name -CEQ $exe | Select-Object -First 1
+          $checksum = $release.assets | Where-Object name -CEQ "$exe.sha256" | Select-Object -First 1
+          $channel = if ($release.prerelease) { 'Preview' } else { 'Stable' }
+          @("tag=$tag", "version=$version", "jar=$jar", "channel=$channel") >> $env:GITHUB_OUTPUT
+          if ($installer) { return }
+          if ($checksum) { throw 'A Windows checksum already exists without its installer.' }
+          'build=true' >> $env:GITHUB_OUTPUT
+          New-Item -Path 'release-input' -ItemType Directory | Out-Null
+          for ($attempt = 1; $attempt -le 5; $attempt++) {
+            gh release download $tag --repo $env:GITHUB_REPOSITORY --dir release-input --clobber `
+              --pattern $jar --pattern "$jar.sha256"
+            if ($LASTEXITCODE -eq 0 -and (Test-Path -LiteralPath "release-input/$jar") -and
+                  (Test-Path -LiteralPath "release-input/$jar.sha256")) { break }
+            if ($attempt -eq 5) { throw 'The release JAR and checksum were not both available.' }
+            Start-Sleep -Seconds 8
+          }
+          $expected = ((Get-Content -LiteralPath "release-input/$jar.sha256" -Raw).Trim() -split '\s+')[0]
+          if ((Get-FileHash -LiteralPath "release-input/$jar" -Algorithm SHA256).Hash -ne $expected) {
+            throw 'The release JAR did not match its published checksum.'
+          }
+
+      - name: Build and test the self-contained installer
+        if: steps.release.outputs.build == 'true'
+        shell: pwsh
+        env:
+          RELEASE_VERSION: ${{ steps.release.outputs.version }}
+          RELEASE_JAR: ${{ steps.release.outputs.jar }}
+          RELEASE_CHANNEL: ${{ steps.release.outputs.channel }}
+        run: |
+          ./tools/Build-WindowsInstaller.ps1 -Version $env:RELEASE_VERSION -JarPath "release-input/$env:RELEASE_JAR" `
+            -Channel $env:RELEASE_CHANNEL -OutputDirectory dist
+
+      - name: Attach the Windows installer to the release
+        if: steps.release.outputs.version != ''
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+          RELEASE_VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          $exe = "CardBattle-$env:RELEASE_VERSION-Windows-x64.exe"
+          $endpoint = "repos/$env:GITHUB_REPOSITORY/releases/tags/$env:RELEASE_TAG"
+          function Get-Release {
+            $json = gh api $endpoint
+            if ($LASTEXITCODE -ne 0) { throw 'Could not verify the GitHub release.' }
+            $json | ConvertFrom-Json
+          }
+          $release = Get-Release
+          $installer = $release.assets | Where-Object name -CEQ $exe | Select-Object -First 1
+          if (!$installer) {
+            gh release upload $env:RELEASE_TAG "dist/$exe" --repo $env:GITHUB_REPOSITORY
+            if ($LASTEXITCODE -ne 0) { throw 'Could not upload the Windows installer.' }
+            $release = Get-Release
+            $installer = $release.assets | Where-Object name -CEQ $exe | Select-Object -First 1
+          }
+          if ($installer.digest -notmatch '^sha256:([a-f0-9]{64})$') { throw 'GitHub did not provide an installer checksum.' }
+          $digest = $Matches[1]
+          if ((Test-Path -LiteralPath "dist/$exe") -and
+              (Get-FileHash -LiteralPath "dist/$exe" -Algorithm SHA256).Hash -ne $digest) {
+            throw 'The uploaded installer does not match the build.'
+          }
+          $checksum = $release.assets | Where-Object name -CEQ "$exe.sha256" | Select-Object -First 1
+          if (!$checksum) {
+            New-Item -Path 'dist' -ItemType Directory -Force | Out-Null
+            Set-Content -LiteralPath "dist/$exe.sha256" -Value "$digest  $exe" -Encoding ascii
+            gh release upload $env:RELEASE_TAG "dist/$exe.sha256" --repo $env:GITHUB_REPOSITORY
+            if ($LASTEXITCODE -ne 0) { throw 'Could not upload the Windows checksum.' }
+            $release = Get-Release
+            $checksum = $release.assets | Where-Object name -CEQ "$exe.sha256" | Select-Object -First 1
+            $expected = (Get-FileHash -LiteralPath "dist/$exe.sha256" -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ($checksum.digest -cne "sha256:$expected") { throw 'The uploaded checksum file does not match the build.' }
+          }
+          $marker = '<!-- cardbattle-windows-x64 -->'
+          if ($release.body -notlike "*$marker*") {
+            $sourceFile = "dist/CardBattle-$env:RELEASE_VERSION-Temurin-source.txt"
+            $source = if (Test-Path -LiteralPath $sourceFile) {
+              (Get-Content -LiteralPath $sourceFile -Raw).Trim()
+            } else { 'https://github.com/adoptium/temurin25-binaries/releases' }
+            $url = "https://github.com/$env:GITHUB_REPOSITORY/releases/download/$env:RELEASE_TAG/$exe"
+            @($release.body, '', $marker, '## Windows x64 installer', '',
+              "Download [$exe]($url) and run it. The installer includes Java 25.", '',
+              "SHA-256: [$exe.sha256]($url.sha256). The bundled runtime is [Eclipse Temurin]($source).") |
+              Set-Content -LiteralPath 'windows-release-notes.md' -Encoding utf8NoBOM
+            gh release edit $env:RELEASE_TAG --repo $env:GITHUB_REPOSITORY --notes-file windows-release-notes.md
+            if ($LASTEXITCODE -ne 0) { throw 'Could not update the release notes.' }
+          }
