@@ -5,7 +5,7 @@ CardBattle is a desktop card battler with offline CPU, local two-player, and onl
 ## Downloads
 
 - **Stable.** [CardBattle 0.20.0](https://github.com/Xiling139/CardBattle-Releases/releases/latest) is the current stable build for regular play.
-- **Unstable development previews.** [CardBattle 0.24.2](https://github.com/Xiling139/CardBattle-Releases/releases/tag/v0.24.2) is the latest development preview for 0.30.0. Earlier previews, including 0.24.1, are available in the [release archive](https://github.com/Xiling139/CardBattle-Releases/releases).
+- **Unstable development previews.** [CardBattle 0.25.0](https://github.com/Xiling139/CardBattle-Releases/releases/tag/v0.25.0) is the latest development preview for 0.30.0. Earlier builds are available in the [release archive](https://github.com/Xiling139/CardBattle-Releases/releases).
 
 ## Release cadence
 
@@ -20,7 +20,7 @@ A minor version ending in 1 through 9 is a development milestone for the next me
 Download the ZIP, extract everything, then double-click `CardBattle.exe` in the extracted folder. The ZIP includes Eclipse Temurin Java 25.
 
 - [Stable 0.20.0 Windows ZIP](https://github.com/Xiling139/CardBattle-Releases/releases/download/v0.20.0/CardBattle-0.20.0-Windows-x64.zip)
-- [Development 0.24.2 Windows ZIP](https://github.com/Xiling139/CardBattle-Releases/releases/download/v0.24.2/CardBattle-0.24.2-Windows-x64.zip)
+- [Development 0.25.0 Windows ZIP](https://github.com/Xiling139/CardBattle-Releases/releases/download/v0.25.0/CardBattle-0.25.0-Windows-x64.zip)
 
 New releases from 0.24.1 include a Windows x64 portable ZIP and its SHA-256 checksum.
 
@@ -41,11 +41,13 @@ The official endpoint, `https://cards.xilingmc.org`, serves the latest stable re
 | Channel | Server version | Network protocol |
 | --- | --- | --- |
 | Stable | 0.20.0 | 13 |
-| Development | 0.24.x after the host upgrade | 16 |
+| Development | 0.25.0 after the host upgrade | 17 |
 
 When a new release replaces either channel, the previous release remains available for download. To play an older release online, host a server with its JAR and have both players use that same release.
 
-For offline playtesting in 0.24.2, run `java -jar CardBattle-0.24.2.jar local --dev` or `java -jar CardBattle-0.24.2.jar cpu --dev`. Developer mode starts with 150 gold, six deployment slots and early access to high-cost cards.
+For offline playtesting in 0.25.0, run `java -jar CardBattle-0.25.0.jar local --dev` or `java -jar CardBattle-0.25.0.jar cpu --dev`. Developer mode starts with 150 gold, six deployment slots and early access to high-cost cards.
+
+The 0.25.0 release also includes a separate [Dawn Swordsman 3D replay](https://github.com/Xiling139/CardBattle-Releases/releases/download/v0.25.0/CardBattle-0.25.0-3D-Replay-Windows-x64.zip). Extract the replay ZIP and run `Run-3D-Replay.cmd` with Java 25. The `CARDBATTLE_JAVA` environment variable can point to the `java.exe` included in the portable game ZIP.
 
 ## Host a multiplayer server
 
