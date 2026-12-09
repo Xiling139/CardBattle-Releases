@@ -5,7 +5,7 @@ CardBattle is a desktop card battler with offline CPU, local two-player, and onl
 ## Downloads
 
 - **Stable.** [CardBattle 0.20.0](https://github.com/Xiling139/CardBattle-Releases/releases/latest) is the current stable build for regular play.
-- **Unstable development previews.** [CardBattle 0.24.1](https://github.com/Xiling139/CardBattle-Releases/releases/tag/v0.24.1) is the latest development preview for 0.30.0. Earlier previews include [0.24.0](https://github.com/Xiling139/CardBattle-Releases/releases/tag/v0.24.0), [0.23.0](https://github.com/Xiling139/CardBattle-Releases/releases/tag/v0.23.0), [0.22.3](https://github.com/Xiling139/CardBattle-Releases/releases/tag/v0.22.3), [0.22.1](https://github.com/Xiling139/CardBattle-Releases/releases/tag/v0.22.1), [0.22.0](https://github.com/Xiling139/CardBattle-Releases/releases/tag/v0.22.0) and [0.21.0](https://github.com/Xiling139/CardBattle-Releases/releases/tag/v0.21.0). Each includes a downloadable JAR and its SHA-256 checksum.
+- **Unstable development previews.** [CardBattle 0.24.2](https://github.com/Xiling139/CardBattle-Releases/releases/tag/v0.24.2) is the latest development preview for 0.30.0. Earlier previews, including 0.24.1, are available in the [release archive](https://github.com/Xiling139/CardBattle-Releases/releases).
 
 ## Release cadence
 
@@ -20,7 +20,7 @@ A minor version ending in 1 through 9 is a development milestone for the next me
 Download the ZIP, extract everything, then double-click `CardBattle.exe` in the extracted folder. The ZIP includes Eclipse Temurin Java 25.
 
 - [Stable 0.20.0 Windows ZIP](https://github.com/Xiling139/CardBattle-Releases/releases/download/v0.20.0/CardBattle-0.20.0-Windows-x64.zip)
-- [Development 0.24.1 Windows ZIP](https://github.com/Xiling139/CardBattle-Releases/releases/download/v0.24.1/CardBattle-0.24.1-Windows-x64.zip)
+- [Development 0.24.2 Windows ZIP](https://github.com/Xiling139/CardBattle-Releases/releases/download/v0.24.2/CardBattle-0.24.2-Windows-x64.zip)
 
 New releases from 0.24.1 include a Windows x64 portable ZIP and its SHA-256 checksum.
 
@@ -45,7 +45,7 @@ The official endpoint, `https://cards.xilingmc.org`, serves the latest stable re
 
 When a new release replaces either channel, the previous release remains available for download. To play an older release online, host a server with its JAR and have both players use that same release.
 
-For offline playtesting in 0.24.1, run `java -jar CardBattle-0.24.1.jar local --dev` or `java -jar CardBattle-0.24.1.jar cpu --dev`. Developer mode starts with 150 gold, six deployment slots and early access to high-cost cards.
+For offline playtesting in 0.24.2, run `java -jar CardBattle-0.24.2.jar local --dev` or `java -jar CardBattle-0.24.2.jar cpu --dev`. Developer mode starts with 150 gold, six deployment slots and early access to high-cost cards.
 
 ## Host a multiplayer server
 
